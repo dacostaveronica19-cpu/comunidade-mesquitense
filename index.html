@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão Mesquita: Redes de Solidariedade</title>
+    <style>
+        :root {
+            --tech-blue: #00d4ff;
+            --deep-black: #0a0a0a;
+            --stone-grey: #1a1a1a;
+            --electric-gold: #c9a227;
+            --text-main: #e0e0e0;
+            --success-green: #2d6a4f;
+            --error-red: #8b0000;
+        }
+
+        body {
+            background-color: var(--deep-black);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), var(--deep-black)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc51?q=80&w=2000');
+            background-size: cover;
+            border-bottom: 3px solid var(--tech-blue);
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--tech-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 15px;
+        }
+
+        .instructor-voice {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #111;
+            border-left: 5px solid var(--tech-blue);
+            font-style: italic;
+            color: #aaa;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .chapter {
+            background: var(--stone-grey);
+            border: 1px solid #333;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            position: relative;
+            transition: 0.5s;
+        }
+
+        .chapter.locked {
+            opacity: 0.1;
+            pointer-events: none;
+            filter: blur(2px);
+        }
+
+        .chapter.unlocked {
+            opacity: 1;
+            filter: none;
+            border: 1px solid var(--tech-blue);
+        }
+
+        .lock-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.6);
+            border-radius: 8px;
+            z-index: 10;
+            color: var(--tech-blue);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .chapter.unlocked .lock-overlay { display: none; }
+
+        h2 {
+            color: var(--tech-blue);
+            font-size: 1.3rem;
+            margin-top: 0;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+
+        .concept-card {
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid #222;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .concept-tag {
+            color: var(--tech-blue);
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .option {
+            display: block;
+            background: #252525;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .option:hover { background: #333; border-color: var(--tech-blue); }
+        .option.correct { background: var(--success-green) !important; }
+        .option.wrong { background: var(--error-red) !important; }
+
+        .progress-bar-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 8px;
+            background: #222;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--tech-blue);
+            width: 0%;
+            transition: 0.5s;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #050505;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        .author-info {
+            color: var(--tech-blue);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<header>
+    <h1>Redes de Solidariedade</h1>
+    <p style="color: #888;">Sistemas Distribuídos e a Inteligência da Periferia</p>
+</header>
+
+<div class="instructor-voice">
+    "Olá. Sou seu guia nesta jornada. Vamos entender como a tecnologia da internet funciona de forma muito parecida com a cooperação entre vizinhos em Mesquita. Use a lógica para avançar."
+</div>
+
+<div class="container">
+
+    <!-- FASE 1 -->
+    <section class="chapter unlocked" id="chap1">
+        <h2>Fase 1: O Conceito de Rede</h2>
+        <p>Uma rede não é apenas cabos e computadores. É um conjunto de pontos conectados que trocam informações. Em Mesquita, os grupos de WhatsApp dos moradores do <strong>BNH</strong> ou da <strong>Chatuba</strong> são redes reais onde a informação circula para ajudar a todos.</p>
+        
+        <div class="concept-card">
+            <span class="concept-tag">Definição:</span> Rede é um sistema de conexões onde o valor está na troca entre os participantes.
+        </div>
+
+        <div class="quiz">
+            <p><strong>Desafio:</strong> O que define uma rede funcional em uma comunidade?</p>
+            <div class="option" onclick="handleSelect(1, true, event)">A) A conexão e a troca de informações entre as pessoas.</div>
+            <div class="option" onclick="handleSelect(1, false, event)">B) Uma pessoa falando sozinha sem ninguém ouvir.</div>
+            <div class="option" onclick="handleSelect(1, false, event)">C) Ter aparelhos caros sem nenhum sinal de internet.</div>
+            <div id="feed1" style="font-weight:bold; margin-top:10px;"></div>
+        </div>
+    </section>
+
+    <!-- FASE 2 -->
+    <section class="chapter locked" id="chap2">
+        <div class="lock-overlay"><span>Resolva a Fase 1 para liberar</span></div>
+        <h2>Fase 2: Centralizado vs. Distribuído</h2>
+        <p>Antigamente, a informação vinha de um único lugar (como uma TV). Isso é <strong>Centralizado</strong>. Hoje, a internet e as redes de apoio de Mesquita são <strong>Distribuídas</strong>: não há um "patrão" único; todos ajudam a sustentar o sistema.</p>
+        
+        <div class="concept-card">
+            <span class="concept-tag">Sistemas Distribuídos:</span> O controle é dividido entre todos os participantes, tornando o sistema mais forte e difícil de derrubar.
+        </div>
+
+        <div class="quiz">
+            <p><strong>Desafio:</strong> Qual a vantagem de um sistema distribuído em Mesquita?</p>
+            <div class="option" onclick="handleSelect(2, false, event)">A) Se o chefe mandar, todos obedecem sem questionar.</div>
+            <div class="option" onclick="handleSelect(2, true, event)">B) A comunidade continua funcionando mesmo que um ponto da rede falhe.</div>
+            <div class="option" onclick="handleSelect(2, false, event)">C) Somente o centro da cidade tem acesso às informações.</div>
+            <div id="feed2" style="font-weight:bold; margin-top:10px;"></div>
+        </div>
+    </section>
+
+    <!-- FASE 3 -->
+    <section class="chapter locked" id="chap3">
+        <div class="lock-overlay"><span>Conecte os pontos para avançar</span></div>
+        <h2>Fase 3: Armazenamento Distribuído</h2>
+        <p>Imagine que a história da emancipação de Mesquita é um livro gigante. No <strong>armazenamento distribuído</strong>, não guardamos o livro em uma só biblioteca. Cada morador guarda uma página. Se uma casa pegar fogo, a história não se perde, pois está espalhada.</p>
+        
+        <div class="quiz">
+            <p><strong>Desafio:</strong> Como o armazenamento distribuído protege a memória da cidade?</p>
+            <div class="option" onclick="handleSelect(3, true, event)">A) Espalhando partes da informação por vários lugares diferentes.</div>
+            <div class="option" onclick="handleSelect(3, false, event)">B) Guardando tudo em um único computador trancado.</div>
+            <div class="option" onclick="handleSelect(3, false, event)">C) Apagando os registros antigos para economizar espaço.</div>
+            <div id="feed3" style="font-weight:bold; margin-top:10px;"></div>
+        </div>
+    </section>
+
+    <!-- FASE 4 -->
+    <section class="chapter locked" id="chap4">
+        <div class="lock-overlay"><span>Proteja a memória para avançar</span></div>
+        <h2>Fase 4: O Poder do Paralelismo</h2>
+        <p><strong>Paralelismo</strong> é fazer várias tarefas ao mesmo tempo. Se 10 vizinhos limpam uma praça juntos, eles terminam muito mais rápido do que um só. Computadores fazem isso para processar dados gigantescos em alta velocidade.</p>
+        
+        <div class="concept-card">
+            <span class="concept-tag">Paralelismo:</span> Divisão de uma tarefa grande em partes menores executadas simultaneamente.
+        </div>
+
+        <div class="quiz">
+            <p><strong>Desafio:</strong> Por que o paralelismo é útil para recuperar a história coletiva?</p>
+            <div class="option" onclick="handleSelect(4, false, event)">A) Porque obriga as pessoas a trabalharem sozinhas.</div>
+            <div class="option" onclick="handleSelect(4, true, event)">B) Porque permite que várias fontes de informação sejam consultadas ao mesmo tempo.</div>
+            <div class="option" onclick="handleSelect(4, false, event)">C) Porque torna o processo de busca muito mais lento e demorado.</div>
+            <div id="feed4" style="font-weight:bold; margin-top:10px;"></div>
+        </div>
+    </section>
+
+    <!-- FASE 5 -->
+    <section class="chapter locked" id="chap5">
+        <div class="lock-overlay"><span>Trabalhe em equipe para avançar</span></div>
+        <h2>Fase 5: Latência e Resposta Rápida</h2>
+        <p>Na tecnologia, <strong>latência</strong> é o tempo que uma mensagem leva para chegar. Em uma rede de solidariedade, quando alguém avisa sobre um problema no bairro, a resposta rápida da comunidade reduz a latência do auxílio.</p>
+        
+        <div class="quiz">
+            <p><strong>Desafio:</strong> Em uma rede de vizinhos, o que seria uma "baixa latência"?</p>
+            <div class="option" onclick="handleSelect(5, true, event)">A) Quando a ajuda chega quase imediatamente após o pedido.</div>
+            <div class="option" onclick="handleSelect(5, false, event)">B) Quando o pedido de ajuda é ignorado por semanas.</div>
+            <div class="option" onclick="handleSelect(5, false, event)">C) Quando ninguém possui o telefone de ninguém.</div>
+            <div id="feed5" style="font-weight:bold; margin-top:10px;"></div>
+        </div>
+    </section>
+
+    <!-- FASE 6 -->
+    <section class="chapter locked" id="chap6">
+        <div class="lock-overlay"><span>Reduza o tempo para avançar</span></div>
+        <h2>Fase 6: Tolerância a Falhas (Redundância)</h2>
+        <p>Se dois vizinhos sabem o caminho para o hospital, e um viaja, o outro ainda pode guiar. Isso é <strong>Redundância</strong>. Sistemas distribuídos são feitos para aceitar falhas: se um servidor quebra, outro assume o lugar.</p>
+        
+        <div class="quiz">
+            <p><strong>Desafio:</strong> O que acontece se um sistema distribuído tem boa tolerância a falhas?</p>
+            <div class="option" onclick="handleSelect(6, false, event)">A) O sistema inteiro para de funcionar no primeiro erro.</div>
+            <div class="option" onclick="handleSelect(6, false, event)">B) As pessoas perdem todos os seus dados para sempre.</div>
+            <div class="option" onclick="handleSelect(6, true, event)">C) O serviço continua operando mesmo com a queda de alguns pontos.</div>
+            <div id="feed6" style="font-weight:bold; margin-top:10px;"></div>
+        </div>
+    </section>
+
+    <!-- FASE 7 -->
+    <section class="chapter locked" id="chap7">
+        <div class="lock-overlay"><span>Garanta a segurança para avançar</span></div>
+        <h2>Fase 7: O Protocolo da Comunidade</h2>
+        <p>Para computadores conversarem, eles precisam de regras chamadas <strong>Protocolos</strong>. Nas periferias, os protocolos são as regras de respeito e confiança mútua. Sem regras, a rede vira bagunça e a informação morre.</p>
+        
+        <div class="quiz">
+            <p><strong>Desafio:</strong> Para que servem os protocolos em uma rede de computadores ou de pessoas?</p>
+            <div class="option" onclick="handleSelect(7, true, event)">A) Para garantir que todos falem a mesma língua e se entendam.</div>
+            <div class="option" onclick="handleSelect(7, false, event)">B) Para impedir que as pessoas se comuniquem entre si.</div>
+            <div class="option" onclick="handleSelect(7, false, event)">C) Para decidir quem é o dono de toda a rede.</div>
+            <div id="feed7" style="font-weight:bold; margin-top:10px;"></div>
+        </div>
+    </section>
+
+    <!-- FASE 8 -->
+    <section class="chapter locked" id="chap8">
+        <div class="lock-overlay"><span>Siga as regras para avançar</span></div>
+        <h2>Fase 8: Sincronização de Objetivos</h2>
+        <p>Uma rede distribuída precisa estar <strong>Sincronizada</strong> para funcionar. Em Mesquita, a luta pela emancipação só deu certo porque todos os "nós" da rede (os moradores) tinham o mesmo objetivo e agiam em sintonia.</p>
+        
+        <div class="quiz">
+            <p><strong>Desafio:</strong> O que é necessário para uma rede distribuída alcançar um objetivo complexo?</p>
+            <div class="option" onclick="handleSelect(8, false, event)">A) Que cada um faça algo totalmente diferente e oposto.</div>
+            <div class="option" onclick="handleSelect(8, true, event)">B) Que todos os pontos da rede estejam sincronizados e cooperando.</div>
+            <div class="option" onclick="handleSelect(8, false, event)">C) Que apenas um computador trabalhe enquanto os outros descansam.</div>
+            <div id="feed8" style="font-weight:bold; margin-top:10px;"></div>
+        </div>
+    </section>
+
+    <!-- FASE 9 -->
+    <section class="chapter locked" id="chap9">
+        <div class="lock-overlay"><span>Sincronize para o final...</span></div>
+        <h2>Fase 9: A Conclusão - Valorizar a Comunidade</h2>
+        <p>Você descobriu que Mesquita é um supercomputador humano. A internet é poderosa porque imita a inteligência das comunidades periféricas: colaboração, distribuição de saber e união. Valorizar sua comunidade é manter a rede mais importante do mundo ligada.</p>
+        
+        <div class="quiz">
+            <p><strong>Desafio Final:</strong> Qual a lição mais importante sobre redes e solidariedade?</p>
+            <div class="option" onclick="handleSelect(9, true, event)">A) Que a força da comunidade está na colaboração mútua e descentralizada.</div>
+            <div class="option" onclick="handleSelect(9, false, event)">B) Que computadores são mais importantes do que pessoas.</div>
+            <div class="option" onclick="handleSelect(9, false, event)">C) Que redes servem apenas para isolar os moradores do resto do mundo.</div>
+            <div id="feed9" style="font-weight:bold; margin-top:10px;"></div>
+        </div>
+
+        <div id="victory" class="hidden" style="text-align:center; padding:20px; border:2px solid var(--tech-blue); background: rgba(0, 212, 255, 0.1); margin-top:20px;">
+            <h3 style="color:var(--tech-blue)">SISTEMA COMPLETO!</h3>
+            <p>Você compreendeu a lógica da rede. Agora você é um Administrador da Memória Coletiva.</p>
+            <button onclick="location.reload()" style="background:var(--tech-blue); border:none; padding:10px 20px; cursor:pointer; font-weight:bold;">REINICIAR SISTEMA</button>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p class="author-info">Desenvolvido por: Verônica Silveira</p>
+    <p>E-mail: <a href="mailto:dacostaveronica19@gmail.com" style="color: var(--tech-blue); text-decoration: none;">dacostaveronica19@gmail.com</a></p>
+    <p style="margin-top:15px; opacity:0.5; font-size: 0.8rem;">Referencial: Habilidade EF08COMESQ02 - Educação Digital Mesquita</p>
+</footer>
+
+<script>
+    const state = { current: 1, total: 9, solved: new Set() };
+
+    function handleSelect(id, isCorrect, e) {
+        if (state.solved.has(id)) return;
+        const feedback = document.getElementById('feed' + id);
+        const el = e.currentTarget;
+
+        if (isCorrect) {
+            state.solved.add(id);
+            el.classList.add('correct');
+            feedback.innerHTML = "✔ DADO PROCESSADO COM SUCESSO. PROSSIGA.";
+            feedback.style.color = "#4ade80";
+            
+            // Lock other options
+            el.parentNode.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'none');
+            
+            updateProgress();
+            if (id < state.total) {
+                setTimeout(() => {
+                    const next = document.getElementById('chap' + (id + 1));
+                    next.classList.remove('locked');
+                    next.classList.add('unlocked');
+                    next.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 800);
+            } else {
+                document.getElementById('victory').classList.remove('hidden');
+            }
+        } else {
+            el.classList.add('wrong');
+            feedback.innerHTML = "✘ ERRO DE PROCESSAMENTO. REAVALIE A LÓGICA.";
+            feedback.style.color = "#f87171";
+            setTimeout(() => el.classList.remove('wrong'), 500);
+        }
+    }
+
+    function updateProgress() {
+        const p = (state.solved.size / state.total) * 100;
+        document.getElementById('progressBar').style.width = p + '%';
+    }
+</script>
+
+</body>
+</html>
